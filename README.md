@@ -2,6 +2,8 @@
 
 A simple daily to-do app you can install on your computer and phone. It's plain HTML, CSS and JavaScript with no build step and no accounts. Your tasks are saved on your device.
 
+**Open it:** https://manideep-nanepalli.github.io/doday/
+
 ## What it does
 
 - **Today**: everything due today. Anything you didn't finish rolls over automatically and is tagged with how long it has been carried (for example "↻ 2 days ago"). One tap moves it all to today or reschedules it.
@@ -31,17 +33,33 @@ Then open http://localhost:5173.
 
 ## Install it as an app
 
-- **Windows or Mac (Chrome or Edge):** open the app and click **Install app** in the sidebar, or use the install icon in the address bar.
+Open https://manideep-nanepalli.github.io/doday/ on the device, then:
+
+- **Windows or Mac (Chrome or Edge):** click **Install app** in the sidebar, or use the install icon in the address bar.
 - **Android (Chrome):** menu ⋮ → **Install app** (or **Add to Home screen**).
-- **iPhone or iPad (Safari):** Share button → **Add to Home Screen**.
+- **iPhone or iPad (Safari):** Share button → **Add to Home Screen**. (On iPhone it must be Safari.)
 
-Phones can only install it from an **https://** address. To get one, put this folder on any free static host:
+The site is hosted on GitHub Pages from the `main` branch of this repository. Your tasks stay on each device; nothing is sent to GitHub.
 
-- **Netlify Drop**: drag the folder onto app.netlify.com/drop.
-- **GitHub Pages**: push the folder to a repository and turn on Pages.
-- **Cloudflare Pages** also works.
+## Publish a change
 
-Your tasks stay on each device either way; nothing is sent to the host.
+1. Edit the files and test locally.
+2. If you added or renamed a file, add it to `ASSETS` in `sw.js` and bump `VERSION` (for example `doday-v3`).
+3. Commit and push to `main`:
+
+   ```powershell
+   git add -A
+   ```
+
+   ```powershell
+   git commit -m "Describe the change"
+   ```
+
+   ```powershell
+   git push
+   ```
+
+GitHub Pages rebuilds in about a minute. Installed copies pick up the new version the next time they're opened online.
 
 ## Reminders: what to expect
 
