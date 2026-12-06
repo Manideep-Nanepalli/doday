@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <title>Doday</title>
+  <meta name="description" content="A simple, beautiful daily to-do list.">
+  <meta name="theme-color" content="#F5F5F1">
+  <meta name="color-scheme" content="light dark">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Doday">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <script>
+    // Apply the saved theme before first paint to avoid a flash.
+    (function () {
+      try {
+        var b = JSON.parse(localStorage.getItem('doday.boot') || '{}');
+        var dark = b.theme === 'dark' || (b.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+        var root = document.documentElement;
+        root.dataset.theme = dark ? 'dark' : 'light';
+        if (b.accent && b.accentRgb) {
+          root.style.setProperty('--accent', b.accent);
+          root.style.setProperty('--accent-rgb', b.accentRgb);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <aside class="sidebar" id="sidebar" aria-label="Navigation"></aside>
+    <div class="scrim" id="scrim" hidden></div>
+
+    <main class="main" id="main">
+      <div class="main-inner">
+        <header class="view-header" id="viewHeader"></header>
+
+        <form class="composer" id="composer" autocomplete="off">
+          <div class="composer-row">
+            <span class="composer-plus" id="composerPlus" aria-hidden="true"></span>
+            <input id="composerInput" type="text" placeholder="Add a task" aria-label="Add a task" enterkeyhint="done" maxlength="300" spellcheck="true">
+            <div class="composer-tools">
+              <button type="button" class="ctool" data-tool="date" aria-label="Set date" title="Date"></button>
+              <button type="button" class="ctool" data-tool="flag" aria-label="Mark important" title="Important (type !)"></button>
+              <button type="button" class="ctool" data-tool="cat" aria-label="Choose list" title="List (type #)"></button>
+            </div>
+          </div>
+          <div class="composer-chips" id="composerChips" hidden></div>
+          <div class="composer-hint">Try <b>Dentist friday 4pm #health !</b> &mdash; dates, times, <b>#lists</b> and <b>!</b> for important are picked up automatically.</div>
+        </form>
+
+        <section class="view-body" id="viewBody"></section>
+      </div>
+    </main>
+
+    <aside class="detail" id="detail" aria-label="Task details" aria-hidden="true" tabindex="-1"></aside>
+    <nav class="tabbar" id="tabbar" aria-label="Views"></nav>
+    <button class="fab" id="fab" aria-label="New task"></button>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <div id="popRoot"></div>
+  <dialog class="settings" id="settings" aria-label="Settings"></dialog>
+  <input type="file" id="importFile" accept="application/json,.json" hidden>
+
+  <script src="app.js"></script>
+</body>
+</html>
